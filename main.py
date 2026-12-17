@@ -11,12 +11,13 @@ load_dotenv()
 # INFO_SLACK_URL = os.getenv("INFO_SLACK_URL")
 
 LAB_SLACK_URL = os.getenv("LAB_SLACK_URL")
-SIC_SLACK_URL = os.getenv("SIC_SLACK_URL")
-csv_links = {'INFOCOM': '/home/suhohan/SSU_notice_alert/database/notified_posts_infocom.csv',
-             'INFOCOM_GRAD': '/home/suhohan/SSU_notice_alert/database/notified_posts_infocom_grad.csv',
-             'SCATCH': '/home/suhohan/SSU_notice_alert/database/notified_posts_scatch.csv',
-             'DISU': '/home/suhohan/SSU_notice_alert/database/notified_posts_disu.csv',
-             'GRAD': '/home/suhohan/SSU_notice_alert/database/notified_posts_grad.csv', }
+csv_links = {
+    'INFOCOM': '/home/suhohan/SSU_notice_alert/database/notified_posts_infocom.csv',
+    'INFOCOM_GRAD': '/home/suhohan/SSU_notice_alert/database/notified_posts_infocom_grad.csv',
+    'SCATCH': '/home/suhohan/SSU_notice_alert/database/notified_posts_scatch.csv',
+    'DISU': '/home/suhohan/SSU_notice_alert/database/notified_posts_disu.csv',
+    'GRAD': '/home/suhohan/SSU_notice_alert/database/notified_posts_grad.csv',
+}
 
 
 def check_new_posts_infocom():
@@ -194,17 +195,3 @@ if __name__ == "__main__":
         send_slack_message(empty_attachments, LAB_SLACK_URL)
 
     print(f"Checked for new posts at {datetime.now()}")
-
-    '''SIC'''
-    attachments = scatch
-    if attachments:
-        send_slack_message_new(attachments, SIC_SLACK_URL)
-    else:
-        empty_attachments = [{
-            "fallback": "새로운 공지사항이 없습니다.",
-            "color": '#aaaaaa',
-            "title": "공지사항",
-            "text": "새로운 공지사항이 없습니다.",
-            "ts": datetime.now().timestamp()
-        }]
-        send_slack_message(empty_attachments, SIC_SLACK_URL)
