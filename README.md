@@ -4,7 +4,17 @@
 
 | Package         | Version |
 |-----------------|---------|
-| python          | 3.10.0  |
-| beautifulsoup4  | 4.12.3  |
-| requests        | 2.32.2  |
-|slack-sdk        | 3.27.2  |
+| python          | 3.14    |
+| beautifulsoup4  | 4.15.0  |
+| python-dotenv   | 1.2.4   |
+| requests        | 2.34.2  |
+
+```bash
+pip install -r requirements.txt
+```
+
+Slack webhook URL은 프로젝트 루트의 `.env`에만 저장 (Git에 포함되지 않음)
+
+```dotenv
+LAB_SLACK_URL=<Slack webhook URL>
+```
